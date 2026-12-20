@@ -24,3 +24,4 @@ account/
 keys/auth.json
 keys/*.keys
 keys/*.json
+__pycache__/
