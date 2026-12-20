@@ -1,0 +1,16 @@
+{
+  "domain": "airtag_local",
+  "name": "AirTag Presence (Bluetooth)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/theoneplayzz/go-findmy",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/theoneplayzz/go-findmy/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "bluetooth": [
+    {"manufacturer_id": 76, "manufacturer_data_start": [18], "connectable": false}
+  ]
+}

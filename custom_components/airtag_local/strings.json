@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AirTags per Bluetooth",
+        "description": "Füge den Inhalt von airtags.json ein. Die Schlüssel werden in Home Assistant gespeichert (auch in Backups), behandle sie wie ein Passwort.",
+        "data": {"json": "airtags.json"}
+      },
+      "select": {
+        "title": "Welche Tags?",
+        "data": {"tags": "Tags", "timeout_minutes": "Als abwesend werten nach (Minuten ohne Signal)"}
+      }
+    },
+    "error": {"invalid_json": "Das ist kein gültiges JSON mit Tag-Schlüsseln.", "no_tags": "Keine Tags mit Schlüsseln gefunden."}
+  }
+}
