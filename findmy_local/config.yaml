@@ -1,5 +1,5 @@
 name: Find My LOCAL (patched)
-version: "0.5.1-macosx"
+version: "0.5.2-macosx"
 slug: findmy_local
 description: AirTags as device_tracker; patched for Apple's GSA "macOS;" 503 block
 url: https://github.com/theoneplayzz/go-findmy

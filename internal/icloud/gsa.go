@@ -66,9 +66,9 @@ const (
 	bundleAccountsd = "com.apple.AOSKit/282 (com.apple.accountsd/113)"
 )
 
-// CFNetwork and Darwin of each macOS release the sidecar may claim; a guess would contradict its client info.
+// CFNetwork and Darwin sent with the claimed client info. 978.0.7/18.7.0 is what the working os-findmy-e key export sends with the "Mac OS X;" label.
 var releases = map[string]string{
-	"<macOS;13.1;22C65>": "CFNetwork/1404.0.5 Darwin/22.2.0",
+	"<macOS;13.1;22C65>": "CFNetwork/978.0.7 Darwin/18.7.0",
 }
 
 type identity struct {

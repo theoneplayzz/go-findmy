@@ -40,7 +40,7 @@ func TestGSAHeadersSpeakAsTheSidecarMac(t *testing.T) {
 	apple.mu.Lock()
 	defer apple.mu.Unlock()
 	r := apple.reqs["complete"]
-	if ua := r.Header.Get("User-Agent"); ua != "akd/1.0 CFNetwork/1404.0.5 Darwin/22.2.0" {
+	if ua := r.Header.Get("User-Agent"); ua != "akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0" {
 		t.Errorf("GSA User-Agent = %q", ua)
 	}
 	if ci := r.Header.Get("X-Mme-Client-Info"); ci != sentClientInfo {
@@ -58,7 +58,7 @@ func TestGSAHeadersSpeakAsTheSidecarMac(t *testing.T) {
 	if ci := d.Header.Get("X-Mme-Client-Info"); ci != "<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AOSKit/282 (com.apple.accountsd/113)>" {
 		t.Errorf("loginDelegates client info = %q", ci)
 	}
-	if ua := d.Header.Get("User-Agent"); ua != "com.apple.iCloudHelper/282 CFNetwork/1404.0.5 Darwin/22.2.0" {
+	if ua := d.Header.Get("User-Agent"); ua != "com.apple.iCloudHelper/282 CFNetwork/978.0.7 Darwin/18.7.0" {
 		t.Errorf("loginDelegates User-Agent = %q", ua)
 	}
 	if d.Header.Get("X-Apple-ADSID") != "ADSID" || d.Header.Get("X-Apple-I-MD") == "" {

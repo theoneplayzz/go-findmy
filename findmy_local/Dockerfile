@@ -3,7 +3,9 @@ ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base-debian:bookworm
 # Local build from this fork (branch with the "Mac OS X;" client-info patch), no prebuilt image.
 FROM golang:1.27-bookworm AS build
 ARG FORK_BRANCH=claude/project-thread-3nwt6b
-RUN git clone --depth 1 --branch "${FORK_BRANCH}" https://github.com/theoneplayzz/go-findmy /build
+# Bump to force a fresh clone (Docker would otherwise reuse the cached clone layer).
+ARG BUILD_REV=2
+RUN echo "rev ${BUILD_REV}" && git clone --depth 1 --branch "${FORK_BRANCH}" https://github.com/theoneplayzz/go-findmy /build
 WORKDIR /build
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /go-findmy ./cmd/go-findmy
 
