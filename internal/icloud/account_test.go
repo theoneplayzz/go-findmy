@@ -43,7 +43,7 @@ func TestGSAHeadersSpeakAsTheSidecarMac(t *testing.T) {
 	if ua := r.Header.Get("User-Agent"); ua != "akd/1.0 CFNetwork/1404.0.5 Darwin/22.2.0" {
 		t.Errorf("GSA User-Agent = %q", ua)
 	}
-	if ci := r.Header.Get("X-Mme-Client-Info"); ci != macClientInfo {
+	if ci := r.Header.Get("X-Mme-Client-Info"); ci != sentClientInfo {
 		t.Errorf("GSA client info = %q", ci)
 	}
 	if apple.cpd["X-Apple-I-MD"] == nil || apple.cpd["bootstrap"] != true {
@@ -55,7 +55,7 @@ func TestGSAHeadersSpeakAsTheSidecarMac(t *testing.T) {
 		}
 	}
 	d := apple.reqs["loginDelegates"]
-	if ci := d.Header.Get("X-Mme-Client-Info"); ci != "<MacBookPro13,2> <macOS;13.1;22C65> <com.apple.AOSKit/282 (com.apple.accountsd/113)>" {
+	if ci := d.Header.Get("X-Mme-Client-Info"); ci != "<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AOSKit/282 (com.apple.accountsd/113)>" {
 		t.Errorf("loginDelegates client info = %q", ci)
 	}
 	if ua := d.Header.Get("User-Agent"); ua != "com.apple.iCloudHelper/282 CFNetwork/1404.0.5 Darwin/22.2.0" {
@@ -452,7 +452,7 @@ func TestHSC409AtCompleteIsTrustedDeviceSecondFactor(t *testing.T) {
 	if apple.header("validate", "security-code") != "123456" {
 		t.Errorf("security-code = %q", apple.header("validate", "security-code"))
 	}
-	if ci := apple.header("push", "X-Mme-Client-Info"); ci != macClientInfo {
+	if ci := apple.header("push", "X-Mme-Client-Info"); ci != sentClientInfo {
 		t.Errorf("2FA client info = %q", ci)
 	}
 	if tok := apple.header("push", "X-Apple-Identity-Token"); tok != "QURTSUQ6SURNUw==" {

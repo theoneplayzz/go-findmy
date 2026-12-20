@@ -26,6 +26,9 @@ import (
 
 const macClientInfo = "<MacBookPro13,2> <macOS;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
 
+// sentClientInfo is what goes on the wire: the sidecar says "macOS;", Apple's edge needs "Mac OS X;".
+const sentClientInfo = "<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+
 type fakeAnisette struct {
 	mu        sync.Mutex
 	calls     int

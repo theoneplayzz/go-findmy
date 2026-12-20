@@ -87,7 +87,9 @@ func identityOf(anisette map[string]string) (identity, error) {
 	if !ok {
 		return identity{}, fmt.Errorf("icloud: unknown release %s in anisette client info", groups[1])
 	}
-	return identity{platform: groups[0] + " " + groups[1], network: network}, nil
+	// Apple's edge answers 503 to "macOS;" in X-MMe-Client-Info on GsService2 (since 2026-11-20); the old "Mac OS X;" label passes.
+	osTok := strings.Replace(groups[1], "macOS;", "Mac OS X;", 1)
+	return identity{platform: groups[0] + " " + osTok, network: network}, nil
 }
 
 func (id identity) clientInfo(bundle string) string { return id.platform + " <" + bundle + ">" }
