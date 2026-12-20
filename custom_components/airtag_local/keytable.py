@@ -18,7 +18,7 @@ from cryptography.hazmat.primitives.kdf.x963kdf import X963KDF
 P224_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFF16A2E0B8F03E13DD29455C5C2A3D
 INTERVAL = timedelta(minutes=15)
 SECONDARY_PERIOD = 96
-SLACK = 8  # indices of headroom beyond the computed maximum
+SLACK = 2000  # indices (~20 days) of headroom: a tag's own counter can run ahead of paired_at
 
 
 def _kdf(value: bytes, info: bytes, length: int) -> bytes:
