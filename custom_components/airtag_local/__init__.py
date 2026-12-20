@@ -52,6 +52,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     def _advertisement(info: BluetoothServiceInfoBleak, change: BluetoothChange) -> None:
         tag = table.lookup(info.address)
         if tag is None:
+            if info.rssi > -75:
+                _LOGGER.debug("Unmatched nearby AirTag-like advert %s rssi %s", info.address, info.rssi)
             return
         seen = runtime.seen[tag.identifier]
         seen.last_seen = dt_util.utcnow()
