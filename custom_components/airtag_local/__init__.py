@@ -43,8 +43,13 @@ class Runtime:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     tags = [Tag.from_json(item) for item in entry.data[CONF_TAGS]]
     table = KeyTable(tags)
-    added = await hass.async_add_executor_job(table.update)
-    _LOGGER.info("AirTag key table ready: %s addresses for %s tags", added, len(tags))
+
+    async def _build() -> None:
+        added = await hass.async_add_executor_job(table.update)
+        _LOGGER.info("AirTag key table ready: %s addresses for %s tags", added, len(tags))
+
+    # Heavy CPU work: run in the background so Home Assistant startup is not delayed.
+    entry.async_create_background_task(hass, _build(), "airtag_local_build_table")
     runtime = Runtime(table, {tag.identifier: Seen() for tag in tags})
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = runtime
 
